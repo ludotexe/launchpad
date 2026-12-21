@@ -8,11 +8,14 @@ Generates modern, high-signal GitHub `README.md` files and matching GitHub Actio
 
 </div>
 
-## Overview
+## Workflow
 
-- **Repo-aware:** Inspects `package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, `Makefile`, or `Dockerfile` before writing.
-- **High-signal READMEs:** Clean hero header, overview, quickstart, architecture, and development sections without fluff.
-- **Smart CI/CD:** Generates `.github/workflows/ci.yml` for code repositories and skips CI/CD for Agent Skills unless requested.
+1. **Inspect the repository first:** Reads `package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, `Makefile`, `Dockerfile`, `.github/workflows/`, `LICENSE`, and `git remote -v` before writing anything.
+2. **Modern `README.md` structure:** Generates a hero header with shields.io badges, collapsible TOC (for >150-line READMEs), overview, quickstart, configuration/architecture, development & CI, and license.
+3. **Smart CI/CD (`.github/workflows/ci.yml`):**
+   - Uses official actions with dependency caching and runs only commands verified in the repo.
+   - **Skips CI/CD for Agent Skills** (repos with `SKILL.md`) unless explicitly requested.
+4. **Verify before finishing:** Confirms every command exists and validates `ci.yml` YAML syntax.
 
 ## Usage
 
