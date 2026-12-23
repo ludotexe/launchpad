@@ -2,30 +2,29 @@
 
 # Launchpad
 
-Generates modern, high-signal GitHub `README.md` files and matching GitHub Actions CI/CD workflows tailored to a repository's actual stack.
+**Writes READMEs and GitHub Actions workflows that match what is really in your repository.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
+[English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [日本語](README.ja.md)
+
 </div>
 
-## Workflow
+## How it works
 
-1. **Inspect the repository first:** Reads `package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, `Makefile`, `Dockerfile`, `.github/workflows/`, `LICENSE`, and `git remote -v` before writing anything.
-2. **Modern `README.md` structure:** Generates a hero header with shields.io badges, collapsible TOC (for >150-line READMEs), overview, quickstart, configuration/architecture, development & CI, and license.
-3. **Smart CI/CD (`.github/workflows/ci.yml`):**
-   - Uses official actions with dependency caching and runs only commands verified in the repo.
-   - **Skips CI/CD for Agent Skills** (repos with `SKILL.md`) unless explicitly requested.
-   - CD (release, Docker, Pages) only on request, with secret placeholders, never hardcoded values.
-4. **Verify before finishing:** Confirms every command exists and validates `ci.yml` YAML syntax.
+1. **Reads the repository first:** manifests, `Makefile`, `Dockerfile`, existing workflows, license and git remote.
+2. **Writes the README:** only sections the project needs, from quickstart to license, with badges that point to something real.
+3. **Writes the CI:** official actions, dependency caching and only commands that exist in the repository. Skill repositories get no CI unless you ask. Releases and deploys are added only on request, with placeholders for secrets.
+4. **Checks its work:** every command is compared with the files, and the workflow's YAML is validated.
 
 ## Try it
 
 | You say | You get |
 | --- | --- |
-| `Improve the README of this repo` | README built from the files actually in the repository |
-| `Add CI for this project` | A `ci.yml` that runs only commands that exist in the repo |
+| `Improve the README of this repo` | A README built from the files that are actually there |
+| `Add CI for this project` | A `ci.yml` that runs only commands the repository has |
 
-**Not for:** inventing features, badges or commands the repository does not have.
+**Not for:** inventing features, badges or commands.
 
 ## Install
 
@@ -36,14 +35,8 @@ git clone https://github.com/ludotexe/launchpad.git ~/.claude/skills/launchpad
 git clone https://github.com/ludotexe/launchpad.git ~/.agents/skills/launchpad
 ```
 
-## License
+## License and author
 
-MIT — [ludotexe](https://github.com/ludotexe)
+[MIT License](LICENSE). Created by [@ludotexe](https://github.com/ludotexe) (Lucas Ribeiro Batista).
 
----
-
-<div align="center">
-
-[All my skills](https://github.com/ludotexe/skills)
-
-</div>
+[More projects](https://github.com/ludotexe)

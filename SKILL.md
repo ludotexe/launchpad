@@ -5,7 +5,7 @@ description: >
   CI/CD workflows (.github/workflows/ci.yml) tailored to the repository's actual
   stack. Use whenever the user asks to create, improve, or modernize a README,
   add badges, or set up GitHub Actions CI/CD for a project.
-author: ludotexe
+author: "ludotexe (Lucas Ribeiro Batista)"
 license: MIT
 ---
 
@@ -31,7 +31,8 @@ Adapt sections to what the project actually has (omit empty or irrelevant sectio
 
 ## 3. GitHub Actions CI/CD (`.github/workflows/ci.yml`)
 - **Skip CI/CD for Agent Skills:** If the repository is an Agent Skill (contains `SKILL.md` at root or `skills/*/SKILL.md`), **do not** generate `.github/workflows/ci.yml` unless the user explicitly asks for CI/CD (or the skill contains executable code/tests and the user confirms they want it).
-Generate a minimal, fast workflow matching the detected stack:
+
+Otherwise, generate a minimal, fast workflow matching the detected stack:
 - Trigger on `push` (default branch) and `pull_request`.
 - Use official actions (`actions/checkout@v4`, `actions/setup-node@v4`, `actions/setup-python@v5`, etc.) with dependency caching enabled.
 - Run **only** commands verified in the repo (lint, typecheck, test, build).
